@@ -1,0 +1,76 @@
+2025-08-28 04:30:16,130 INFO ipython === bench console session ===
+2025-08-28 04:30:16,131 INFO ipython import frappe
+2025-08-28 04:30:16,131 INFO ipython if not frappe.db.exists("Module Def", "ERP Ship"):
+    doc = frappe.get_doc({
+        "doctype": "Module Def",
+        "module_name": "ERP Ship",
+        "app_name": "erp_ship"
+    })
+    doc.insert()
+    frappe.db.commit()
+    
+2025-08-28 04:30:16,131 INFO ipython print("Module Def ready.")
+2025-08-28 04:30:16,131 INFO ipython === session end ===
+2025-08-28 04:32:20,187 INFO ipython === bench console session ===
+2025-08-28 04:32:20,188 INFO ipython import frappe
+
+if not frappe.db.exists("Workspace", "ERP Ship"):
+    ws = frappe.new_doc("Workspace")
+    # v14 uses `title`, v15+ uses `label`; we set both safely.
+    ws.title = "ERP Ship"
+    ws.label = "ERP Ship"
+    ws.public = 1
+    # Optional ordering hint; ignore if your version doesn't use it
+    if "sequence_id" in ws.meta.get_fieldnames():
+        ws.sequence_id = 1
+    ws.insert(ignore_permissions=True)
+    frappe.db.commit()
+
+print("Workspace ready.")
+exit()
+2025-08-28 04:32:20,188 INFO ipython ex
+2025-08-28 04:32:20,188 INFO ipython === session end ===
+2025-08-28 04:34:48,302 INFO ipython === bench console session ===
+2025-08-28 04:34:48,303 INFO ipython import frappe
+
+if not frappe.db.exists("Module Def", "ERP Ship"):
+    doc = frappe.get_doc({
+        "doctype": "Module Def",
+        "module_name": "ERP Ship",
+        "app_name": "erp_ship"
+    })
+    doc.insert()
+    frappe.db.commit()
+
+print("Module Def ready.")
+exit()
+2025-08-28 04:34:48,304 INFO ipython === session end ===
+2025-08-28 04:35:10,948 INFO ipython === bench console session ===
+2025-08-28 04:35:10,949 INFO ipython import frappe
+
+# Use label-based lookup (v15 uses `label` prominently)
+exists = frappe.db.exists("Workspace", {"label": "ERP Ship"})
+if not exists:
+    meta = frappe.get_meta("Workspace")
+    fieldnames = {f.fieldname for f in meta.fields}
+
+    ws = frappe.new_doc("Workspace")
+    # v15 prefers `label`; set `title` too if present (harmless if ignored)
+    ws.label = "ERP Ship"
+    if "title" in fieldnames:
+        ws.title = "ERP Ship"
+
+    # Public workspace so it shows up on Desk
+    if "public" in fieldnames:
+        ws.public = 1
+
+    # Set order only if the field exists on your version
+    if "sequence_id" in fieldnames:
+        ws.sequence_id = 1
+
+    ws.insert(ignore_permissions=True)
+    frappe.db.commit()
+
+print("Workspace ready.")
+exit()
+2025-08-28 04:35:10,949 INFO ipython === session end ===

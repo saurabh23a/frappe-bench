@@ -1,3 +1,3 @@
 frappe
-app1
+erp_ship
 erpnext

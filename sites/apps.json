@@ -27,5 +27,15 @@
         "required": [],
         "idx": 3,
         "version": "0.0.1"
+    },
+    "erp_ship": {
+        "is_repo": true,
+        "resolution": {
+            "commit_hash": "2ad0fee24e4198f38f73518ef199b739740dabcb",
+            "branch": "develop"
+        },
+        "required": [],
+        "idx": 4,
+        "version": "0.0.1"
     }
 }
